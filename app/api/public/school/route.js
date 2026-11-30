@@ -1,0 +1,9 @@
+import { handle, cachedJson } from "@/lib/http";
+import { getSettings } from "@/lib/settings";
+import { realOnly, school as def, logosOf } from "@/lib/school";
+
+// লগইন ছাড়া — PDF/প্রিন্টের হেডারের জন্য স্কুলের নাম (বাংলা-ইংরেজি), স্লোগান, লোগো, ঠিকানা
+export const GET = handle(async () => {
+  const s = await getSettings();
+  return cachedJson({ name: s.schoolName, nameEn: s.schoolNameEn || "", tagline: s.tagline || "", taglineEn: s.taglineEn || "", address: realOnly(s.address), phone: realOnly(s.phone), email: realOnly(s.email), ...logosOf(s), emesCode: s.emesCode || def.emesCode, schoolCode: s.schoolCode || def.schoolCode, established: s.established || def.established, founderName: s.founderName || def.founderName, founderTitle: s.founderTitle || def.founderTitle, groups: s.groups?.length ? s.groups : def.groups, special: s.special === undefined ? def.special : s.special }, 60);
+});

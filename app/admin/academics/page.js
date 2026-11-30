@@ -1,0 +1,38 @@
+"use client";
+import { useState } from "react";
+import CrudPage from "@/components/CrudPage";
+import useSettings from "@/hooks/useSettings";
+import useMe from "@/hooks/useMe";
+import { useLang } from "@/components/LangProvider";
+import Loader from "@/components/Loader";
+import ClassSubjects from "@/components/ClassSubjects";
+import { TabPills, FilterBar } from "@/components/PageKit";
+
+export default function Academics() {
+  const st = useSettings(); const me = useMe(); const { x } = useLang(); const [tab, setTab] = useState("assign");
+  if (!st || !me) return <Loader compact label={x("লোড হচ্ছে...")} />;
+  const w = me.perms.includes("academics.manage"); const classes = st.classes.map((c) => c.name);
+  return (
+    <div>
+      <TabPills tabs={[["assign", x("শিক্ষক নিয়োগ")], ["class", x("শ্রেণি অনুযায়ী বিষয় ও বই")], ["subject", x("বিষয়")], ["session", x("একাডেমিক সেশন")]]} value={tab} onChange={setTab} />
+      {tab === "assign" && <>
+        {w && <FilterBar className="!justify-end"><button className="btn-ghost !py-2" onClick={async () => { const r = await fetch("/api/routines/sync", { method: "POST" }); const j = await r.json().catch(() => ({})); alert(r.ok ? x("✅ রুটিন থেকে নিয়োগ মেলানো হয়েছে") : j.error || x("সমস্যা হয়েছে")); location.reload(); }}>{x("রুটিন থেকে নিয়োগ মেলান")}</button></FilterBar>}
+        <CrudPage icon="school" key="a" resource="assignments" title="শিক্ষক নিয়োগ" addLabel="নতুন নিয়োগ" canWrite={w} deleteConfirm="নিয়োগ সরাবেন?"
+          defaults={{ kind: "class" }}
+          columns={[{ label: "শিক্ষক", render: (r) => r.teacher?.name }, { label: "ধরন", render: (r) => (r.kind === "class" ? x("ক্লাস টিচার") : x("বিষয় শিক্ষক")) + (r.auto ? " · " + x("রুটিন থেকে") : "") }, { key: "class", label: "শ্রেণি" }, { label: "শাখা", render: (r) => r.section || x("সব") }, { label: "বিষয়", render: (r) => r.subject?.name || "—" }]}
+          fields={[
+            { key: "teacher", label: "শিক্ষক", ref: "staff", refQuery: "&role=teacher&active=true", refLabel: (o) => `${o.name} (${o.userId})`, required: true, full: true },
+            { key: "kind", label: "ধরন", type: "select", required: true, options: [{ value: "class", label: "ক্লাস টিচার" }, { value: "subject", label: "বিষয় শিক্ষক" }] },
+            { key: "class", label: "শ্রেণি", type: "select", options: classes, required: true, resets: { section: "" } },
+            { key: "section", label: "শাখা (ফাঁকা = সব)", type: "select", options: (f) => st.classes.find((c) => c.name === f.class)?.sections || [] },
+            { key: "subject", label: "বিষয় (বিষয় শিক্ষকের জন্য)", ref: "subjects", refQuery: "", refLabel: (o) => o.name },
+          ]} />
+      </>}
+      {tab === "class" && <ClassSubjects classes={st.classes} canWrite={w} />}
+      {tab === "subject" && <ClassSubjects classes={st.classes} canWrite={w} all />}
+      {tab === "session" && <CrudPage icon="school" key="e" resource="sessions" title="একাডেমিক সেশন" addLabel="নতুন সেশন" canWrite={w} defaults={{ current: "false" }}
+        columns={[{ key: "name", label: "সেশন" }, { key: "startDate", label: "শুরু" }, { key: "endDate", label: "শেষ" }, { label: "চলতি", render: (r) => (r.current ? x("চলতি") : "—") }]}
+        fields={[{ key: "name", label: "নাম (যেমন ২০২৬)", required: true }, { key: "startDate", label: "শুরুর তারিখ", type: "date", required: true }, { key: "endDate", label: "শেষের তারিখ", type: "date", required: true }, { key: "current", label: "চলতি সেশন?", type: "select", options: [{ value: "true", label: "হ্যাঁ" }, { value: "false", label: "না" }] }]} />}
+    </div>
+  );
+}

@@ -1,0 +1,40 @@
+"use client";
+import { PageHead, StepNo, StatTile } from "@/components/PageKit";
+import Icon from "@/components/Icon";
+import { useState } from "react";
+import Link from "next/link";
+import { api } from "@/components/CrudPage";
+import { useLang } from "@/components/LangProvider";
+import { parseCSV, toCSV, download } from "@/lib/csv";
+
+const COLS = ["studentId", "name", "class", "section", "roll", "session", "gender", "fatherName", "motherName", "guardianName", "guardianPhone", "phone", "address", "birthRegNo", "dob", "admissionDate", "monthlyFee", "previousSchool", "previousClass"];
+export default function Import() {
+  const { x, n } = useLang();
+  const [rows, setRows] = useState([]); const [errs, setErrs] = useState([]); const [msg, setMsg] = useState(""); const [creds, setCreds] = useState(null); const [busy, setBusy] = useState(false); const [ok, setOk] = useState(false);
+  async function file(e) {
+    setErrs([]); setMsg(""); setCreds(null); setOk(false);
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > 1e6) return setMsg(x("ফাইল খুব বড়"));
+    const r = parseCSV(await f.text()); setRows(r);
+    if (!r.length) return setMsg(x("ফাইলে কোনো সারি নেই"));
+    setBusy(true); const v = await api("POST", "/api/students/import", { rows: r, dryRun: true }); setBusy(false);
+    if (v.ok) { setOk(true); setMsg(x("✅ {0} টি সারি বৈধ — আমদানি করা যাবে", v.d.valid)); } else { setErrs(v.d.errors || [{ row: "-", error: v.d.error }]); }
+  }
+  async function go() { setBusy(true); const r = await api("POST", "/api/students/import", { rows }); setBusy(false); if (!r.ok) return setErrs(r.d.errors || [{ row: "-", error: r.d.error }]); setCreds(r.d.credentials); setOk(false); setMsg(x("✅ {0} জন ভর্তি হয়েছে", r.d.created)); }
+  return (
+    <div className="max-w-4xl space-y-4">
+      <Link href="/admin/students" className="chip !bg-brand-light !text-brand"><Icon name="arrowLeft" className="h-3.5 w-3.5" /> {x("← শিক্ষার্থী তালিকা").replace("← ", "")}</Link>
+      <PageHead title={<>{x("শিক্ষার্থী আমদানি (CSV)")}</>} icon="file" />
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="card flex items-center gap-4"><StepNo>{n(1)}</StepNo><div className="min-w-0"><button className="btn-ghost" onClick={() => download("student-template.csv", toCSV([{ name: "নমুনা শিক্ষার্থী", class: "৫ম", section: "", roll: "", fatherName: "নমুনা পিতা", guardianPhone: "01712345678", monthlyFee: 500 }], COLS))}>{x("নমুনা ফাইল নামান")}</button></div></div>
+        <div className="card flex items-center gap-4"><StepNo>{n(2)}</StepNo><label className="block min-w-0 flex-1 cursor-pointer rounded-2xl border-2 border-dashed border-leaf/70 bg-leaf-light/50 px-3 py-3 text-sm"><input type="file" accept=".csv,text/csv" onChange={file} /></label></div>
+      </div>
+      {rows.length > 0 && <StatTile icon={ok ? "check" : errs.length ? "warn" : "file"} tone={ok ? "leaf" : errs.length ? "red" : "soft"} label={x("সারি")} value={n(rows.length)} />}
+      {msg && <p className="rounded-2xl border border-brand/10 bg-brand-light p-3.5 font-semibold text-brand">{String(msg).replace(/^[✅❌⚠️\s]+/u, "")}</p>}
+      {errs.length > 0 && <div className="card !border-red-300 !bg-red-50/40"><h2 className="mb-2 font-bold text-red-700">{x("{0} টি ভুল — ঠিক করে আবার দিন", errs.length)}</h2><ul className="max-h-64 overflow-y-auto text-sm">{errs.map((e, i) => <li key={i} className="border-b border-slate-100 py-1">{x("সারি")} {e.row}: {e.error}</li>)}</ul></div>}
+      {ok && <button className="btn-primary" disabled={busy} onClick={go}>{busy ? x("আমদানি হচ্ছে...") : x("{0} জনকে আমদানি করুন", rows.length)}</button>}
+      {creds && <div className="card space-y-3 ring-2 ring-leaf/40"><p className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-900">{x("পাসওয়ার্ড আর দেখানো হবে না। এখনই ফাইল নামিয়ে নিরাপদে রাখুন এবং অভিভাবকদের দিন।")}</p>
+        <button className="btn-primary" onClick={() => download("student-logins.csv", toCSV(creds, ["studentId", "name", "password"]))}>{x("লগইন তথ্য CSV নামান")}</button></div>}
+    </div>
+  );
+}
