@@ -1,6 +1,6 @@
-// সব লোডিংয়ের একটাই চেহারা: ঘূর্ণায়মান নীল-সবুজ বলয়, মাঝখানে স্পন্দিত তারা, নিচে চলন্ত বার।
+// সব লোডিংয়ের একটাই চেহারা: সরু বলয়, ওপরে পিতলের ঘূর্ণায়মান অংশ।
 //  <Loader compact label="…" />            → পেজ/টেবিলের ভেতরে
-//  <Loader full name="…" tagline="…" />    → পুরো স্ক্রিন, নীল জমিনে স্কুলের নামসহ
+//  <Loader full name="…" tagline="…" />    → পুরো স্ক্রিন, স্কুলের নামসহ
 export default function Loader({ label = "", name = "", tagline = "", logo = "", full = false, compact = false, className = "" }) {
   const body = (
     <div role="status" aria-live="polite" className={`ld ${compact ? "ld-sm" : ""} ${className}`}>

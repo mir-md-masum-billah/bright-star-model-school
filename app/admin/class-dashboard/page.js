@@ -27,7 +27,7 @@ export default function ClassDashboard() {
   return (
     <div className="space-y-5">
       <PageHead title={x("ক্লাস ড্যাশবোর্ড")} icon="bars"><button className="btn-ghost" onClick={() => setPrint(true)}>{x("তালিকা প্রিন্ট")}</button><Link className="btn-ghost" href="/admin/attendance/report">{x("হাজিরা রিপোর্ট")}</Link></PageHead>
-      <FilterBar className="!mb-0 !items-center"><select className="input !w-auto !rounded-full" value={cls} onChange={(e) => { setCls(e.target.value); setSection(""); }} aria-label={x("শ্রেণি")}>{st.classes.map((c) => <option key={c.name} value={c.name}>{x(c.name)}</option>)}</select>{secs.length > 0 && <select className="input !w-auto !rounded-full" value={section} onChange={(e) => setSection(e.target.value)} aria-label={x("শাখা")}><option value="">{x("সব শাখা")}</option>{secs.map((s) => <option key={s}>{s}</option>)}</select>}</FilterBar>
+      <FilterBar className="!mb-0 !items-center"><select className="input !w-auto" value={cls} onChange={(e) => { setCls(e.target.value); setSection(""); }} aria-label={x("শ্রেণি")}>{st.classes.map((c) => <option key={c.name} value={c.name}>{x(c.name)}</option>)}</select>{secs.length > 0 && <select className="input !w-auto" value={section} onChange={(e) => setSection(e.target.value)} aria-label={x("শাখা")}><option value="">{x("সব শাখা")}</option>{secs.map((s) => <option key={s}>{s}</option>)}</select>}</FilterBar>
       {err && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-red-700">{err}</p>}
       {loading && <Loader compact label={x("লোড হচ্ছে...")} />}
       {d && sm && <>
@@ -38,8 +38,8 @@ export default function ClassDashboard() {
           {tile(x("গড় উপস্থিতি (এ বছর)"), P(sm.avgAttendance), "brand", sm.lowAttendance ? x("৭৫% এর কম: {0} জন", sm.lowAttendance) : undefined, "calendar")}
           {tile(x("সর্বশেষ পরীক্ষার গড়"), P(sm.avgPercent), "amber", sm.failing ? x("অকৃতকার্য: {0} জন", sm.failing) : undefined, "trend")}
         </div>
-        <FilterBar className="!mb-0 !items-center"><input className="input !w-64 !rounded-full" placeholder={x("নাম, রোল বা আইডি খুঁজুন")} value={q} onChange={(e) => setQ(e.target.value)} />
-          <select className="input !w-auto !rounded-full" value={sort} onChange={(e) => setSort(e.target.value)}><option value="roll">{x("রোল অনুযায়ী")}</option><option value="att">{x("কম উপস্থিতি আগে")}</option><option value="result">{x("ভালো ফল আগে")}</option></select>
+        <FilterBar className="!mb-0 !items-center"><input className="input !w-64" placeholder={x("নাম, রোল বা আইডি খুঁজুন")} value={q} onChange={(e) => setQ(e.target.value)} />
+          <select className="input !w-auto" value={sort} onChange={(e) => setSort(e.target.value)}><option value="roll">{x("রোল অনুযায়ী")}</option><option value="att">{x("কম উপস্থিতি আগে")}</option><option value="result">{x("ভালো ফল আগে")}</option></select>
           {sm.totalDue !== undefined && <span className="ml-auto text-sm text-slate-600">{x("মোট বকেয়া")}: <b className={sm.totalDue > 0 ? "text-red-600" : "text-brand"}>{money(sm.totalDue)}</b></span>}</FilterBar>
         <div className="card overflow-x-auto !p-2"><table className="w-full min-w-[820px]"><thead><tr>{[x("রোল"), x("নাম"), x("আজ"), x("উপস্থিতি (এ মাস)"), x("উপস্থিতি (এ বছর)"), x("অনুপস্থিত দিন"), x("সর্বশেষ ফল"), ...(sm.totalDue !== undefined ? [x("বকেয়া")] : [])].map((h) => <th key={h} className="th">{h}</th>)}</tr></thead>
           <tbody>{list.map((s) => { const low = s.att.year.pct !== null && s.att.year.pct < 75; return (

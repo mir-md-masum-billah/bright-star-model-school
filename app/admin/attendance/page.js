@@ -51,9 +51,9 @@ export default function Attendance() {
     <div>
       <PageHead title={<>{x("হাজিরা")}</>} icon="check" />
       <FilterBar className="!items-center">
-        <select className="input !w-auto !rounded-full" value={cls} onChange={(e) => setCls(e.target.value)} aria-label={x("শ্রেণি")}>{st.classes.map((c) => <option key={c.name} value={c.name}>{x(c.name)}</option>)}</select>
-        {(st.classes.find((c) => c.name === cls)?.sections || []).length > 0 && <select className="input !w-auto !rounded-full" value={section} onChange={(e) => setSection(e.target.value)} aria-label={x("শাখা")}><option value="">{x("সব শাখা")}</option>{st.classes.find((c) => c.name === cls).sections.map((sc) => <option key={sc}>{sc}</option>)}</select>}
-        <input type="date" className="input !w-auto !rounded-full" value={date} max={todayDhaka()} onChange={(e) => e.target.value && setDate(e.target.value)} aria-label={x("তারিখ")} />
+        <select className="input !w-auto" value={cls} onChange={(e) => setCls(e.target.value)} aria-label={x("শ্রেণি")}>{st.classes.map((c) => <option key={c.name} value={c.name}>{x(c.name)}</option>)}</select>
+        {(st.classes.find((c) => c.name === cls)?.sections || []).length > 0 && <select className="input !w-auto" value={section} onChange={(e) => setSection(e.target.value)} aria-label={x("শাখা")}><option value="">{x("সব শাখা")}</option>{st.classes.find((c) => c.name === cls).sections.map((sc) => <option key={sc}>{sc}</option>)}</select>}
+        <input type="date" className="input !w-auto" value={date} max={todayDhaka()} onChange={(e) => e.target.value && setDate(e.target.value)} aria-label={x("তারিখ")} />
         {canWrite && <><button className="btn-ghost" onClick={() => markAll("present")}>{x("অচিহ্নিত সবাইকে উপস্থিত করুন")}</button><button className="btn-ghost" onClick={() => markAll("holiday")}>{x("অচিহ্নিত সবাইকে হলিডে করুন")}</button></>}
       </FilterBar>
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">

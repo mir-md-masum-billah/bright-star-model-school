@@ -1,6 +1,6 @@
 "use client";
 import A4Doc from "./A4Doc";
-import { fmtTime } from "./AdmitCardView";
+import { fmtTime } from "@/lib/time";
 import { useLang } from "@/components/LangProvider";
 import { Banner, Sec, Note, Chip, Signs, tbl, C } from "./docKit";
 

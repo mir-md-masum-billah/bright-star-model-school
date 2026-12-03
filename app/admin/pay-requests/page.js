@@ -29,7 +29,7 @@ export default function PayRequests() {
   return (
     <div>
       <PageHead title={x("অনলাইন পেমেন্ট যাচাই")} icon="inbox">
-        <input className="input !w-56 !rounded-full" placeholder={x("ট্রানজেকশন আইডি/নম্বর")} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input !w-56" placeholder={x("ট্রানজেকশন আইডি/নম্বর")} value={q} onChange={(e) => setQ(e.target.value)} />
       </PageHead>
       {d?.pending !== undefined && <div className="mb-4 grid grid-cols-2 gap-3 sm:max-w-md"><StatTile icon="clock" tone={d.pending > 0 ? "amber" : "leaf"} label={x("অপেক্ষমাণ")} value={n(d.pending)} /></div>}
       <TabPills tabs={[["pending", x("অপেক্ষমাণ")], ["approved", x("অনুমোদিত")], ["rejected", x("প্রত্যাখ্যাত")], ["", x("সব")]]} value={status} onChange={(k) => { setStatus(k); setPage(1); }} />

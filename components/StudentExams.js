@@ -4,7 +4,7 @@ import { api } from "./CrudPage";
 import Icon from "./Icon";
 import Loader from "./Loader";
 import { useLang } from "./LangProvider";
-import { fmtTime } from "./AdmitCardView";
+import { fmtTime } from "@/lib/time";
 
 export default function StudentExams({ onPay, refreshKey }) {
   const { x, money, date } = useLang();

@@ -29,7 +29,7 @@ export default function Audit() {
     <div>
       <PageHead title={<>{x("অডিট লগ")}</>} icon="shield"><span className="chip !bg-brand-light !text-brand">{x("মোট {0} টি", d.total)}</span></PageHead>
       <FilterBar className="!grid sm:!grid-cols-2 lg:!grid-cols-6 !items-center">
-        <input className="input !rounded-full lg:col-span-2" placeholder={x("খুঁজুন (নাম, রসিদ, ইনভয়েস...)")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
+        <input className="input lg:col-span-2" placeholder={x("খুঁজুন (নাম, রসিদ, ইনভয়েস...)")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
         <select className="input" value={f.cat} onChange={(e) => setF({ ...f, cat: e.target.value })} aria-label={x("ক্যাটাগরি")}><option value="">{x("সব ক্যাটাগরি")}</option>{Object.entries(CATEGORIES).map(([k, c]) => <option key={k} value={k}>{lang === "en" ? c.en : c.bn}</option>)}</select>
         <select className="input" value={f.action} onChange={(e) => setF({ ...f, action: e.target.value })} aria-label={x("কার্যক্রম")}><option value="">{x("সব কার্যক্রম")}</option>{ACTION_FILTERS.map(([k, b, e]) => <option key={k} value={k}>{lang === "en" ? e : b}</option>)}</select>
         <select className="input" value={f.user} onChange={(e) => setF({ ...f, user: e.target.value })} aria-label={x("ব্যবহারকারী")}><option value="">{x("সব ব্যবহারকারী")}</option>{d.users.map((u) => <option key={u} value={u}>{u}</option>)}</select>

@@ -13,12 +13,11 @@ export default async function Admission() {
   const t = tr(lang);
   const school = await getSite(lang);
   return (
-    <div className="has-tabbar min-h-screen">
+    <div className="min-h-screen">
       <SiteHeader name={school.name} logo={school.logo} current="admission" />
-      <main className="mx-auto max-w-2xl px-4 pb-10 pt-5">
-        <h1 className="text-2xl sm:text-3xl">{t.admission.title}</h1>
-        <p className="mt-1 text-slate-600">{t.admission.note}</p>
-        <div className="mt-5"><AdmissionForm /></div>
+      <main>
+        <header className="page-top"><div className="wrap max-w-3xl"><h1>{t.admission.title}</h1><span className="rule mt-4" /><p className="mt-4 text-slate-600">{t.admission.note}</p></div></header>
+        <div className="wrap max-w-3xl py-10 md:py-14"><AdmissionForm /></div>
       </main>
       <SiteFooter school={school} />
     </div>

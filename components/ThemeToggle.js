@@ -4,7 +4,8 @@ import Icon from "./Icon";
 import { useLang } from "./LangProvider";
 
 // লাইট ⇄ ডার্ক মোড; পছন্দ localStorage-এ থাকে (পেইন্টের আগে layout.js-এর স্ক্রিপ্ট বসায়)
-export default function ThemeToggle({ tone = "dark", className = "" }) {
+// tone="dark": গাঢ় জমিনের ওপর সাদা আইকন
+export default function ThemeToggle({ tone = "light", className = "" }) {
   const { t } = useLang();
   const [dark, setDark] = useState(null);
   useEffect(() => { setDark(document.documentElement.classList.contains("dark")); }, []);
@@ -17,9 +18,8 @@ export default function ThemeToggle({ tone = "dark", className = "" }) {
   }
   const label = dark ? t.theme.light : t.theme.dark;
   return (
-    <button type="button" onClick={toggle} title={label} aria-label={label} aria-pressed={!!dark}
-      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition ${tone === "dark" ? "border-leaf-soft/40 bg-white/5 text-leaf-soft hover:bg-white/10" : "border-brand/20 bg-white text-brand hover:border-leaf"} ${className}`}>
-      <Icon name={dark ? "sun" : "moon"} className="h-[18px] w-[18px]" />
+    <button type="button" onClick={toggle} title={label} aria-label={label} aria-pressed={!!dark} className={`icon-btn ${tone === "dark" ? "!text-white/85 hover:!bg-white/10" : ""} ${className}`}>
+      <Icon name={dark ? "sun" : "moon"} className="h-[20px] w-[20px]" />
     </button>
   );
 }

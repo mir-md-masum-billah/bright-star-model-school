@@ -48,7 +48,7 @@ export default function Accounts() {
   return (
     <div className="space-y-5">
       <PageHead title={x("হিসাব নিকাশ")} icon="bars" className="print:hidden"><button className="btn-ghost" onClick={() => window.print()}>{x("প্রিন্ট")}</button>{canW && <button className="btn-leaf" onClick={() => { setMErr(""); setForm({ type: "expense", date: todayDhaka(), account: "cash" }); setModal(true); }}>{x("+ আয়/ব্যয় এন্ট্রি")}</button>}</PageHead>
-      <FilterBar className="print:hidden !mb-0 !items-center"><input type="date" className="input !w-auto !rounded-full" value={range.from} max={range.to} onChange={(e) => setRange({ ...range, from: e.target.value })} aria-label={x("শুরু")} /><input type="date" className="input !w-auto !rounded-full" value={range.to} min={range.from} max={todayDhaka()} onChange={(e) => setRange({ ...range, to: e.target.value })} aria-label={x("শেষ")} /></FilterBar>
+      <FilterBar className="print:hidden !mb-0 !items-center"><input type="date" className="input !w-auto" value={range.from} max={range.to} onChange={(e) => setRange({ ...range, from: e.target.value })} aria-label={x("শুরু")} /><input type="date" className="input !w-auto" value={range.to} min={range.from} max={todayDhaka()} onChange={(e) => setRange({ ...range, to: e.target.value })} aria-label={x("শেষ")} /></FilterBar>
       <div className="hidden print:block"><h1 className="text-xl">{x("আয়-ব্যয় বিবরণী: {0} থেকে {1}", date(range.from), date(range.to))}</h1></div>
       {err && <p className="rounded-2xl bg-red-50 p-3 text-red-700">{err}</p>}
       {sum && <>
@@ -65,7 +65,7 @@ export default function Accounts() {
         <FilterBar className="print:hidden !items-center">
           <select className="input !w-auto" value={type} onChange={(e) => setType(e.target.value)}><option value="">{x("আয়+ব্যয়")}</option><option value="income">{x("শুধু আয়")}</option><option value="expense">{x("শুধু ব্যয়")}</option></select>
           <select className="input !w-auto" value={account} onChange={(e) => setAccount(e.target.value)}><option value="">{x("সব অ্যাকাউন্ট")}</option>{Object.entries(methodLabel).map(([k, v]) => <option key={k} value={k}>{x(v)}</option>)}</select>
-          <input className="input !w-48 !rounded-full" placeholder={x("বিবরণ/রেফারেন্স")} value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="input !w-48" placeholder={x("বিবরণ/রেফারেন্স")} value={q} onChange={(e) => setQ(e.target.value)} />
         </FilterBar>
         <div className="card overflow-x-auto !p-2"><table className="w-full min-w-[700px]"><thead><tr>{["তারিখ", "বিবরণ", "খাত", "অ্যাকাউন্ট", "আয়", "ব্যয়", ""].map((h) => <th key={h} className="th">{h && x(h)}</th>)}</tr></thead>
           <tbody>{led.items.map((e) => <tr key={e._id}><td className="td whitespace-nowrap">{date(e.date)}</td><td className="td">{e.title}{e.source !== "manual" && <span className="chip ml-1 !bg-brand-light !text-brand">{x("স্বয়ংক্রিয়")}</span>}</td><td className="td">{label(e)}</td><td className="td">{x(methodLabel[e.account])}</td>

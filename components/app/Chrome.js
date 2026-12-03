@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Icon from "@/components/Icon";
+import { smallLogo } from "@/lib/logo";
 
 // ড্রয়ার (variant: "drawer" বাঁ দিক থেকে, "drawer-right" ডান দিক থেকে) বা নিচের শিট: পেছনের পর্দা, Esc দিয়ে বন্ধ, খোলা থাকলে নিচের পেজ স্ক্রল হয় না
 export function Overlay({ open, onClose, variant = "drawer", label, children }) {
@@ -47,12 +48,12 @@ export function TabBar({ items, label, hideFrom = "md:hidden" }) {
   );
 }
 
-// ড্রয়ার/শিটের মাথা: শিরোনাম (চাইলে লোগোসহ) ও বন্ধ বাটন
+// ড্রয়ার/শিটের মাথা: শিরোনাম (চাইলে লোগোসহ — সাদা বৃত্তে, গাঢ় জমিনেও পরিষ্কার) ও বন্ধ বাটন
 export function SheetHead({ logo, title, sub, onClose, closeLabel }) {
   return (
-    <div className="flex items-center gap-3 border-b px-4 py-3.5" style={{ borderColor: "var(--line)" }}>
-      {logo && <img src={logo} alt="" className="h-9 w-9 shrink-0 object-contain" />}
-      <div className="min-w-0 flex-1"><p className="truncate text-[17px] font-semibold text-ink">{title}</p>{sub && <p className="truncate text-xs text-slate-500">{sub}</p>}</div>
+    <div className="flex items-center gap-3 border-b px-4 py-3.5">
+      {logo && <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white"><img src={smallLogo(logo)} alt="" width="30" height="34" className="h-[30px] w-[30px] object-contain" /></span>}
+      <div className="min-w-0 flex-1"><p className="truncate font-display text-[1.15rem] leading-snug text-ink">{title}</p>{sub && <p className="truncate text-xs text-slate-500">{sub}</p>}</div>
       <button type="button" onClick={onClose} aria-label={closeLabel} className="icon-btn"><Icon name="close" className="h-5 w-5" /></button>
     </div>
   );
@@ -62,7 +63,7 @@ export function SheetHead({ logo, title, sub, onClose, closeLabel }) {
 export function Row({ href, icon, label, sub, onClick, right, external, current, tone }) {
   const body = (<>
     <span className="icon-chip"><Icon name={icon} className="h-5 w-5" strokeWidth={1.7} /></span>
-    <span className="min-w-0 flex-1"><span className="block truncate">{label}</span>{sub && <span className="block truncate text-[13px] font-normal text-slate-500">{sub}</span>}</span>
+    <span className="min-w-0 flex-1"><span className="block truncate text-[15px]">{label}</span>{sub && <span className="block truncate text-[13px] font-normal text-slate-500">{sub}</span>}</span>
     {right ?? <Icon name="chevronRight" className="h-[18px] w-[18px] shrink-0 text-slate-400" />}
   </>);
   const cur = current ? { "aria-current": "page" } : {};

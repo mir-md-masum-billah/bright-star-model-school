@@ -8,7 +8,7 @@ import Loader from "@/components/Loader";
 import useSettings from "@/hooks/useSettings";
 import { useLang } from "@/components/LangProvider";
 import { confirmBox } from "@/components/Dialog";
-import { fmtTime } from "@/components/AdmitCardView";
+import { fmtTime } from "@/lib/time";
 import { todayDhaka } from "@/lib/dates";
 
 const F = ({ l, children, className }) => <div className={className}><label className="label">{l}</label>{children}</div>;

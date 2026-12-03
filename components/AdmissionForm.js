@@ -71,7 +71,7 @@ export default function AdmissionForm() {
           </div>
       </Group>
 
-      {err && <p role="alert" className="rounded-[14px] bg-red-50 p-3.5 text-sm text-red-700">{err}</p>}
+      {err && <p role="alert" className="rounded-card bg-red-50 p-3.5 text-sm text-red-700">{err}</p>}
       <button className="btn-primary w-full text-base" disabled={busy}>{busy ? t.busy : t.submit}</button>
     </form>
   );

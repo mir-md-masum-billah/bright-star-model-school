@@ -5,11 +5,11 @@ import { useLang } from "./LangProvider";
 import Icon from "./Icon";
 
 // ভাষা বদলের বাটন — শুধু আইকন। চাপলে বাংলা ⇄ English; কুকিতে `lang` রেখে পেজ রিফ্রেশ করে (রিলোড লাগে না)
-export default function LanguageSwitch({ tone = "dark", className = "" }) {
+// tone="dark": গাঢ় জমিনের ওপর সাদা আইকন
+export default function LanguageSwitch({ tone = "light", className = "" }) {
   const { lang, t } = useLang();
   const router = useRouter();
   const [pending, start] = useTransition();
-  const dark = tone === "dark";
   const next = lang === "en" ? "bn" : "en";
   const nextName = next === "en" ? "English" : "বাংলা";
 
@@ -20,8 +20,8 @@ export default function LanguageSwitch({ tone = "dark", className = "" }) {
 
   return (
     <button type="button" onClick={toggle} lang={next} title={nextName} aria-label={`${t.switchLabel}: ${nextName}`} disabled={pending}
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition ${pending ? "opacity-60" : ""} ${dark ? "border-leaf-soft/40 bg-white/5 text-white/80 hover:border-leaf-soft hover:text-white" : "border-brand/20 bg-white text-brand/80 hover:border-brand hover:text-brand-dark"} ${className}`}>
-      <Icon name="globe" className="h-[18px] w-[18px]" />
+      className={`icon-btn ${pending ? "opacity-60" : ""} ${tone === "dark" ? "!text-white/85 hover:!bg-white/10" : ""} ${className}`}>
+      <Icon name="globe" className="h-[20px] w-[20px]" />
     </button>
   );
 }

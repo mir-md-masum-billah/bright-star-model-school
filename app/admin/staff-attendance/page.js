@@ -33,7 +33,7 @@ export default function StaffAttendance() {
   return (
     <div>
       <PageHead title={<>{x("স্টাফ হাজিরা")}</>} icon="clock" />
-      <FilterBar className="!items-center"><input type="date" className="input !w-auto !rounded-full" value={date} max={todayDhaka()} onChange={(e) => e.target.value && setDate(e.target.value)} aria-label={x("তারিখ")} />{w && <button className="btn-ghost" onClick={() => setStatus((p) => { const n = { ...p }; list.forEach((s) => { if (!n[s._id]) n[s._id] = "present"; }); return n; })}>{x("অচিহ্নিত সবাইকে উপস্থিত করুন")}</button>}</FilterBar>
+      <FilterBar className="!items-center"><input type="date" className="input !w-auto" value={date} max={todayDhaka()} onChange={(e) => e.target.value && setDate(e.target.value)} aria-label={x("তারিখ")} />{w && <button className="btn-ghost" onClick={() => setStatus((p) => { const n = { ...p }; list.forEach((s) => { if (!n[s._id]) n[s._id] = "present"; }); return n; })}>{x("অচিহ্নিত সবাইকে উপস্থিত করুন")}</button>}</FilterBar>
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile icon="check" tone="brand" label={x("উপস্থিত")} value={n(list.filter((s) => status[s._id] === "present" || status[s._id] === "late").length)} />
         <StatTile icon="warn" tone="red" label={x("অনুপস্থিত")} value={n(list.filter((s) => status[s._id] === "absent").length)} />

@@ -8,7 +8,8 @@ import Loader from "@/components/Loader";
 import Icon from "./Icon";
 import { docName, studentTag } from "@/lib/docname";
 
-export const fmtTime = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${ap}`; };
+import { fmtTime } from "@/lib/time";
+export { fmtTime };
 
 export default function AdmitCardView({ id }) {
   const { x, n, date, lang } = useLang();

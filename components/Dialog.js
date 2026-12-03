@@ -57,10 +57,10 @@ export default function DialogHost() {
   if (!d) return null;
   const danger = !!d.danger, isPrompt = d.kind === "prompt";
   return (
-    <div className="dlg-back fixed inset-0 z-[120] grid place-items-center bg-navy/60 p-4 backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget) cancel(); }}>
+    <div className="dlg-back fixed inset-0 z-[120] grid place-items-center bg-navy/70 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) cancel(); }}>
       <div id="dlg-card" role="alertdialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-msg"
-        className="dlg-card w-full max-w-sm rounded-2xl border-t-2 border-leaf bg-white p-6 text-center shadow-glow">
-        <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${danger ? "bg-red-50 text-red-600 ring-8 ring-red-50/60" : "bg-leaf-light text-leaf-deep ring-8 ring-leaf-light/60"}`}>
+        className="dlg-card w-full max-w-sm rounded-card border-t-2 border-brass bg-white p-6 text-center shadow-glow">
+        <span className={`mx-auto grid h-14 w-14 place-items-center rounded-full border ${danger ? "border-red-300 text-red-600" : "border-brass/60 text-brass-deep"}`}>
           <Icon name="warn" className="h-7 w-7" />
         </span>
         <h2 id="dlg-title" className="mt-4 font-display text-2xl text-brand-dark">{d.title || (isPrompt ? l.promptTitle : l.confirmTitle)}</h2>

@@ -45,7 +45,7 @@ const Corner = ({ style }) => <svg width="34" height="34" viewBox="0 0 34 34" fi
 // স্ক্রিনের টুলবার (প্রিন্টে লুকানো): ফেরার বাটন + নথির নাম + প্রিন্ট বাটন — A4 নথির নিজের চেহারা বদলায় না
 export function PrintBar({ back, title, onPrint, disabled, label, className = "" }) {
   return (
-    <div className={`no-print sticky top-2 z-20 mx-auto mb-5 flex max-w-[840px] flex-wrap items-center gap-x-3 gap-y-2 rounded-[18px] border border-brand/10 bg-white/95 p-2.5 pl-3 shadow-glow backdrop-blur ${className}`}>
+    <div className={`no-print sticky top-2 z-20 mx-auto mb-5 flex max-w-[840px] flex-wrap items-center gap-x-3 gap-y-2 rounded-card border border-brand/10 bg-white/95 p-2.5 pl-3 shadow-glow ${className}`}>
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-white"><Icon name="file" className="h-5 w-5" strokeWidth={1.7} /></span>
       {back}
       {title && <p className="mr-auto hidden min-w-0 flex-1 truncate font-display text-lg font-bold text-brand-dark sm:block">{title}</p>}

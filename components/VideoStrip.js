@@ -27,7 +27,7 @@ export default function VideoStrip({ videos }) {
       </div>
       <div ref={ref} className="no-bar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1">
         {videos.map((v, i) => { const e = embedOf(v.url); return (
-          <figure key={i} className="w-[82%] shrink-0 snap-start overflow-hidden rounded-[18px] border bg-white sm:w-[360px]" style={{ borderColor: "var(--line)" }}>
+          <figure key={i} className="w-[82%] shrink-0 snap-start overflow-hidden rounded-card border bg-white sm:w-[360px]" style={{ borderColor: "var(--line)" }}>
             <div className="aspect-video bg-black">
               {e.kind === "iframe" ? <iframe src={e.src} title={v.title || `video ${i + 1}`} loading="lazy" className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
                 : e.kind === "video" ? <video src={e.src} controls preload="metadata" className="h-full w-full" />

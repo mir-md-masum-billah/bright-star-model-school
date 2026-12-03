@@ -1,33 +1,33 @@
 "use client";
 import Icon from "./Icon";
 
-// ব্রাইট স্টার অ্যাডমিন পেজের সাধারণ কাঠামো — সব পেজে একই নকশা ব্যবহার হয়।
+// ব্রাইট স্টার অ্যাডমিন/পোর্টাল পেজের সাধারণ কাঠামো — সব পেজে একই নকশা।
+// শিরোনাম সেরিফে, নিচে পিতলের ছোট রেখা; সংখ্যার টাইলে বড় সেরিফ অঙ্ক; আইকন শুধু ছোট ও নিঃশব্দ।
 
-// পেজের মাথা: বাঁয়ে আইকন-চিপ + শিরোনাম, ডানে বাটন/ফিল্টার
-export function PageHead({ title, sub, icon = "star", children, className = "" }) {
+// পেজের মাথা: বাঁয়ে শিরোনাম, ডানে বাটন/ফিল্টার (icon প্যারামিটার আগের মতোই নেওয়া হয়, কিন্তু আর আঁকা হয় না)
+export function PageHead({ title, sub, children, className = "" }) {
   return (
-    <header className={`mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 ${className}`}>
-      <span className="icon-chip brand !h-11 !w-11"><Icon name={icon} className="h-[22px] w-[22px]" strokeWidth={1.7} /></span>
-      <div className="mr-auto min-w-0">
-        <h1 className="truncate text-2xl leading-tight text-ink sm:text-3xl">{title}</h1>
-        {sub && <p className="text-sm text-slate-500">{sub}</p>}
+    <header className={`mb-7 ${className}`}>
+      <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+        <div className="mr-auto min-w-0">
+          <h1 className="page-title truncate">{title}</h1>
+          {sub && <p className="mt-1 text-[15px] text-slate-500">{sub}</p>}
+        </div>
+        {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
       </div>
-      {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+      <span className="rule mt-4" />
     </header>
   );
 }
 
-const TONES = { brand: "", leaf: "", amber: "", soft: "", red: "!text-red-700" };
-// সংখ্যার টাইল: আইকন-চিপ + সংখ্যা
+// সংখ্যার টাইল: লেবেল + বড় সংখ্যা; tone="red" হলে সংখ্যা লাল (বকেয়া/অনুপস্থিত)
 export function StatTile({ label, value, icon = "bars", tone = "brand", valueClass = "", children }) {
   return (
-    <div className="card flex items-center gap-3.5 !p-4">
-      <span className={`icon-chip !h-11 !w-11 ${TONES[tone] ?? "brand"}`}><Icon name={icon} className="h-[22px] w-[22px]" strokeWidth={1.7} /></span>
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold leading-snug text-slate-500 sm:text-sm">{label}</p>
-        <p className={`break-words text-xl font-bold leading-tight text-ink sm:text-2xl ${valueClass}`}>{value}</p>
-        {children}
-      </div>
+    <div className="stat">
+      <Icon name={icon} className="stat-icon h-[18px] w-[18px]" strokeWidth={1.6} />
+      <p className="stat-label">{label}</p>
+      <p className={`stat-value ${tone === "red" ? "!text-red-600" : ""} ${valueClass}`}>{value}</p>
+      {children}
     </div>
   );
 }
@@ -36,7 +36,7 @@ export function StatTile({ label, value, icon = "bars", tone = "brand", valueCla
 export function SectionTitle({ children, action }) {
   return (
     <div className="mb-3 mt-1 flex items-center gap-3">
-      <h2 className="mr-auto text-lg font-bold text-ink">{children}</h2>
+      <h2 className="mr-auto text-[1.35rem] text-ink">{children}</h2>
       {action}
     </div>
   );
@@ -44,31 +44,33 @@ export function SectionTitle({ children, action }) {
 
 // ফিল্টার বার: ফর্ম-ফিল্ড ও বাটনের সারি
 export function FilterBar({ children, className = "" }) {
-  return <div style={{ borderColor: "var(--line)", background: "var(--tint)" }} className={`mb-4 flex flex-wrap items-end gap-3 rounded-[14px] border bg-white p-3 ${className}`}>{children}</div>;
+  return <div className={`mb-5 flex flex-wrap items-end gap-3 rounded-card border bg-slate-50 p-3.5 ${className}`}>{children}</div>;
 }
 
-// ছোট পিল-বাটন (টেবিলের সারির জন্য)
+// ছোট বাটন (টেবিলের সারির জন্য): সরু রেখার আউটলাইন
 export function RowBtn({ children, tone = "brand", ...p }) {
-  const c = tone === "red" ? "bg-red-50 text-red-600 hover:bg-red-100" : tone === "leaf" ? "bg-leaf-light text-leaf-deep hover:bg-leaf-soft" : "bg-brand-light text-brand hover:bg-brand-soft";
-  return <button {...p} className={`mr-1.5 rounded-[10px] px-3 py-1.5 text-sm font-semibold transition ${c}`}>{children}</button>;
+  const c = tone === "red" ? "border-red-300 text-red-600 hover:bg-red-50" : tone === "leaf" ? "border-leaf/40 text-leaf-deep hover:bg-leaf-light" : "border-brand/20 text-brand hover:bg-brand-light";
+  return <button {...p} className={`mr-1.5 min-h-[36px] rounded-ctl border bg-transparent px-3 py-1 text-sm font-semibold transition ${c}`}>{children}</button>;
 }
 
-// flex-সারির ভেতরে বসানোর শিরোনাম (পাশে বাটন/ফিল্টার থাকলে): আইকন-চিপ + h1
-export function PageTitle({ icon = "star", children }) {
+// flex-সারির ভেতরে বসানোর শিরোনাম (পাশে বাটন/ফিল্টার থাকলে)
+export function PageTitle({ children }) {
   return (
-    <div className="mr-auto flex min-w-0 items-center gap-3">
-      <span className="icon-chip brand !h-11 !w-11"><Icon name={icon} className="h-[22px] w-[22px]" strokeWidth={1.7} /></span>
-      <h1 className="min-w-0 text-2xl leading-tight text-ink sm:text-3xl">{children}</h1>
+    <div className="mr-auto min-w-0">
+      <h1 className="page-title">{children}</h1>
+      <span className="rule mt-3" />
     </div>
   );
 }
 
-// ট্যাব-পিল: অবস্থা/বিভাগ বাছাইয়ের জন্য (tabs = [[key, অনূদিত লেখা], ...])
+// ট্যাব: অবস্থা/বিভাগ বাছাইয়ের জন্য — নিচে পিতলের রেখা (tabs = [[key, অনূদিত লেখা], ...])
 export function TabPills({ tabs, value, onChange, className = "" }) {
   return (
-    <div role="tablist" style={{ background: "var(--tint)" }} className={`no-bar mb-4 flex gap-1 overflow-x-auto rounded-[14px] p-1 ${className}`}>
+    <div role="tablist" className={`no-bar mb-5 flex gap-6 overflow-x-auto border-b ${className}`}>
       {tabs.map(([k, l]) => (
-        <button key={k} type="button" role="tab" aria-selected={value === k} onClick={() => onChange(k)} className={`shrink-0 whitespace-nowrap rounded-[10px] px-4 py-2 text-sm font-semibold transition ${value === k ? "bg-white text-ink" : "text-slate-600 hover:text-ink"}`} style={value === k ? { boxShadow: "0 0 0 1px var(--line)" } : undefined}>{l}</button>
+        <button key={k} type="button" role="tab" aria-selected={value === k} onClick={() => onChange(k)} className={`relative min-h-[44px] shrink-0 whitespace-nowrap text-[15px] font-semibold transition ${value === k ? "text-ink" : "text-slate-500 hover:text-ink"}`}>
+          {l}{value === k && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-brass" />}
+        </button>
       ))}
     </div>
   );
@@ -78,7 +80,7 @@ export function TabPills({ tabs, value, onChange, className = "" }) {
 export function EmptyState({ icon = "inbox", children }) {
   return (
     <div className="grid place-items-center gap-2 py-10 text-center text-slate-500">
-      <span className="icon-chip !h-12 !w-12 !rounded-full"><Icon name={icon} className="h-6 w-6" strokeWidth={1.6} /></span>
+      <span className="icon-chip !h-12 !w-12"><Icon name={icon} className="h-6 w-6" strokeWidth={1.5} /></span>
       <p>{children}</p>
     </div>
   );
@@ -86,5 +88,5 @@ export function EmptyState({ icon = "inbox", children }) {
 
 // ধাপ-নম্বর (১, ২, ৩ …)
 export function StepNo({ children }) {
-  return <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white">{children}</span>;
+  return <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-semibold text-white ring-1 ring-brass/60 ring-offset-2 ring-offset-white">{children}</span>;
 }

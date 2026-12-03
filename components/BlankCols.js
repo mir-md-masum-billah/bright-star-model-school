@@ -10,7 +10,7 @@ export function useBlankCols() {
   const ui = (
     <span className="no-print inline-flex flex-wrap items-center gap-2">
       <button type="button" className="btn-ghost !rounded-full !py-2" disabled={cols.length >= 6} onClick={() => setCols([...cols, ""])}>+ {L("খালি কলাম", "Blank column")}</button>
-      {cols.map((c, i) => <span key={i} className="inline-flex items-center gap-1 rounded-full border-2 border-brand/15 bg-brand-light/60 py-0.5 pl-1 pr-2"><input className="input !w-28 !rounded-full !border-transparent !py-1 text-sm" placeholder={L("কলামের নাম", "Column name")} value={c} onChange={(e) => setCols(cols.map((v, j) => (j === i ? e.target.value : v)))} /><button type="button" aria-label="remove" className="text-lg leading-none text-red-600" onClick={() => setCols(cols.filter((_, j) => j !== i))}>×</button></span>)}
+      {cols.map((c, i) => <span key={i} className="inline-flex items-center gap-1 rounded-full border-2 border-brand/15 bg-brand-light/60 py-0.5 pl-1 pr-2"><input className="input !w-28 !border-transparent !py-1 text-sm" placeholder={L("কলামের নাম", "Column name")} value={c} onChange={(e) => setCols(cols.map((v, j) => (j === i ? e.target.value : v)))} /><button type="button" aria-label="remove" className="text-lg leading-none text-red-600" onClick={() => setCols(cols.filter((_, j) => j !== i))}>×</button></span>)}
     </span>
   );
   const ths = (style, rowSpan) => cols.map((c, i) => <th key={"bh" + i} rowSpan={rowSpan} style={{ ...style, minWidth: 64 }}>{c}</th>);

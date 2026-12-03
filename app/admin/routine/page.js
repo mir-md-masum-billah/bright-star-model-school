@@ -8,7 +8,7 @@ import RoutineSheet from "@/components/RoutineSheet";
 import useSettings from "@/hooks/useSettings";
 import { useLang } from "@/components/LangProvider";
 import { confirmBox } from "@/components/Dialog";
-import { fmtTime } from "@/components/AdmitCardView";
+import { fmtTime } from "@/lib/time";
 import { DAYS } from "@/lib/routine-days";
 
 const F = ({ l, children }) => <div><label className="label">{l}</label>{children}</div>;

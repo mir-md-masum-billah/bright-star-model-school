@@ -64,7 +64,7 @@ export default function Fees() {
           <select className="input !w-auto" value={f.month} onChange={(e) => setF({ ...f, month: e.target.value })} aria-label={x("মাস")}><option value="">{x("সব মাস")}</option>{months.map((m, i) => <option key={m} value={i + 1}>{x(m)}</option>)}</select>
           <input className="input !w-24" type="number" value={f.year} onChange={(e) => setF({ ...f, year: e.target.value })} aria-label={x("বছর")} />
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.outstanding} onChange={(e) => setF({ ...f, outstanding: e.target.checked })} /> {x("শুধু বকেয়া")}</label>
-          <input className="input !w-48 !rounded-full" placeholder={x("নাম/আইডি/ইনভয়েস নং")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
+          <input className="input !w-48" placeholder={x("নাম/আইডি/ইনভয়েস নং")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
         </FilterBar>
         {d.totals && <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3"><StatTile icon="bars" tone="brand" label={x("ফিল্টারে মোট ধার্য")} value={money(d.totals.obligation)} /><StatTile icon="check" tone="leaf" label={x("জমা")} value={money(d.totals.paid)} /><StatTile icon="warn" tone="red" label={x("বকেয়া")} value={money(d.totals.due)} /></div>}
       </>}

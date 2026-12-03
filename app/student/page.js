@@ -5,6 +5,7 @@ import Link from "next/link";
 import LogoutButton from "@/components/LogoutButton";
 import PasswordDialog from "@/components/PasswordDialog";
 import useSchool from "@/hooks/useSchool";
+import { smallLogo } from "@/lib/logo";
 import Icon from "@/components/Icon";
 import Loader from "@/components/Loader";
 import LanguageSwitch from "@/components/LanguageSwitch";
@@ -63,8 +64,8 @@ export default function StudentPortal() {
       <header className="appbar print:hidden">
         <div className="appbar-in !max-w-4xl">
           <button type="button" onClick={() => setMenu("opts")} aria-label={all.lang === "en" ? "Options" : "অপশন"} aria-haspopup="dialog" className="icon-btn md:hidden"><Icon name="moreV" className="h-6 w-6" /></button>
-          <Link href="/" className="flex min-w-0 flex-1 items-center justify-center gap-2.5 md:justify-start"><img src={liveSchool?.logo || "/logo.webp"} alt="" className="h-9 w-9 shrink-0 object-contain" /><span className="truncate text-[16px] font-semibold text-ink">{schoolName}</span></Link>
-          <div className="hidden items-center gap-1 md:flex"><LanguageSwitch tone="light" className="!h-[44px] !w-[44px] !rounded-[10px] !border-0 !bg-transparent" /><ThemeToggle tone="light" className="!grid !h-[44px] !w-[44px] !rounded-[10px] !border-0 !bg-transparent" /></div>
+          <Link href="/" className="flex min-w-0 flex-1 items-center justify-center gap-2.5 md:justify-start"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white ring-1 ring-brass/50"><img src={smallLogo(liveSchool?.logo)} alt="" width="30" height="34" className="h-[30px] w-[30px] object-contain" /></span><span className="brand-name truncate">{schoolName}</span></Link>
+          <div className="hidden items-center gap-1 md:flex"><LanguageSwitch tone="light" className="!h-[44px] !w-[44px] !rounded-ctl !border-0 !bg-transparent" /><ThemeToggle tone="light" className="!grid !h-[44px] !w-[44px] !rounded-ctl !border-0 !bg-transparent" /></div>
           <button type="button" onClick={() => setMenu("nav")} aria-label={all.app.menu} aria-haspopup="dialog" className="icon-btn md:hidden"><Icon name="menu" className="h-6 w-6" /></button>
         </div>
       </header>
@@ -72,7 +73,7 @@ export default function StudentPortal() {
       {/* প্রোফাইল কার্ড */}
       <div className="mx-auto max-w-4xl px-4 pt-4 print:hidden">
         <section className="panel flex items-center gap-4 !p-4 sm:!p-5">
-          {s.photo ? <img src={s.photo} alt="" className="h-[72px] w-[72px] shrink-0 rounded-full object-cover sm:h-24 sm:w-24" /> : <div className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full bg-brand text-3xl font-bold text-white sm:h-24 sm:w-24">{s.name[0]}</div>}
+          {s.photo ? <img src={s.photo} alt="" className="h-[72px] w-[72px] shrink-0 rounded-full object-cover ring-2 ring-brass/60 ring-offset-2 ring-offset-white sm:h-24 sm:w-24" /> : <div className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full bg-brand font-display text-3xl text-white ring-2 ring-brass/60 ring-offset-2 ring-offset-white sm:h-24 sm:w-24">{s.name[0]}</div>}
           <div className="min-w-0">
             <h1 className="text-xl leading-snug text-ink sm:text-3xl">{s.name}</h1>
             <p className="mt-1 text-sm text-slate-600 sm:text-base">{t.cls}: {s.class}{s.section ? ` (${s.section})` : ""}, {t.roll}: {bn(s.roll)}</p>
@@ -80,8 +81,8 @@ export default function StudentPortal() {
           </div>
         </section>
         {/* বড় পর্দায় সব ট্যাব এক সারিতে; মোবাইলে নিচের ট্যাব বার */}
-        <nav aria-label={t.portalMenu} className="no-bar mt-4 hidden gap-1 overflow-x-auto rounded-[14px] p-1 md:flex" style={{ background: "var(--tint)" }}>
-          {tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} aria-current={tab === k ? "page" : undefined} className={`relative flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 py-2 text-sm font-semibold transition ${tab === k ? "bg-white text-ink" : "text-slate-600 hover:text-ink"}`} style={tab === k ? { boxShadow: "0 0 0 1px var(--line)" } : undefined}><Icon name={TAB_ICON[k] || "star"} className="h-4 w-4" strokeWidth={1.8} />{l}{pend[k] > 0 && <span aria-label={`${pend[k]}`} className="inline-grid min-w-[20px] place-items-center rounded-full bg-red-500 px-1.5 py-0.5 align-middle text-[11px] font-bold leading-none text-white">{pend[k] > 99 ? "99+" : pend[k]}</span>}</button>)}
+        <nav aria-label={t.portalMenu} className="no-bar mt-5 hidden gap-7 overflow-x-auto border-b md:flex">
+          {tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} aria-current={tab === k ? "page" : undefined} className={`relative flex min-h-[46px] shrink-0 items-center gap-2 whitespace-nowrap text-[15px] font-semibold transition ${tab === k ? "text-ink" : "text-slate-500 hover:text-ink"}`}><Icon name={TAB_ICON[k] || "star"} className="h-4 w-4" strokeWidth={1.7} />{l}{pend[k] > 0 && <span aria-label={`${pend[k]}`} className="inline-grid min-w-[20px] place-items-center rounded-full bg-red-600 px-1.5 py-0.5 align-middle text-[11px] font-semibold leading-none text-white">{pend[k] > 99 ? "99+" : pend[k]}</span>}{tab === k && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-brass" />}</button>)}
         </nav>
       </div>
 

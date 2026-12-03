@@ -1,18 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LogoutButton from "./LogoutButton";
 import PasswordDialog from "./PasswordDialog";
-import useSchool from "@/hooks/useSchool";
+import { smallLogo } from "@/lib/logo";
 import Icon from "./Icon";
-import LanguageSwitch from "./LanguageSwitch";
-import ThemeToggle from "./ThemeToggle";
 import { Overlay, TabBar, SheetHead, Row } from "./app/Chrome";
 import { LangRow, ThemeRow } from "./app/Prefs";
 import { useLang } from "./LangProvider";
 import { roleLabel } from "@/lib/rbac";
 import PageTablePrint from "./PageTablePrint";
+
+// স্কুলের নাম/লোগো/ট্যাগলাইন: সার্ভার থেকে একবারই আসে; ভেতরের পেজ (যেমন ড্যাশবোর্ড) আলাদা অনুরোধ ছাড়াই এটা পড়ে
+export const SchoolCtx = createContext({ name: "", logo: "/logo.webp", tagline: "" });
 
 const nav = [
   { href: "/admin", label: "ড্যাশবোর্ড", icon: "home" },
@@ -43,17 +44,20 @@ const nav = [
 const TAB_PRIORITY = ["/admin", "/admin/students", "/admin/attendance", "/admin/fees", "/admin/results", "/admin/leave", "/admin/me", "/admin/notices"];
 const TAB_ICON = { "/admin": "home", "/admin/students": "cap", "/admin/attendance": "check", "/admin/fees": "wallet", "/admin/results": "trend", "/admin/leave": "calendar", "/admin/me": "user", "/admin/notices": "megaphone" };
 
-export default function AdminShell({ session, schoolName, children }) {
+export default function AdminShell({ session, schoolName, logo: logoProp, tagline = "", children }) {
   const { t, lang } = useLang();
-  const live = useSchool(); const logo = live?.logo || "/logo.webp";
+  const logo = logoProp || "/logo.webp";
   const [menu, setMenu] = useState(null); // null | "nav" (ডান দিক থেকে) | "opts" (বাঁ দিক থেকে)
   const path = usePathname();
   const [pending, setPending] = useState({});
   useEffect(() => { setMenu(null); }, [path]);
-  // অপেক্ষমাণ অনুরোধের সংখ্যা: পেজ বদলালে ও প্রতি ৬০ সেকেন্ডে নতুন করে আনে
+  // অপেক্ষমাণ অনুরোধের সংখ্যা: পেজ আঁকার পর অলস সময়ে আনে; পেজ বদলালে ও প্রতি ৬০ সেকেন্ডে নতুন করে (ট্যাব লুকানো থাকলে বাদ)
   useEffect(() => {
-    let dead = false; const load = () => fetch("/api/pending").then((r) => (r.ok ? r.json() : {})).then((j) => { if (!dead) setPending(j || {}); }).catch(() => {});
-    load(); const t = setInterval(load, 60000); return () => { dead = true; clearInterval(t); };
+    let dead = false;
+    const load = () => { if (document.visibilityState === "hidden") return; fetch("/api/pending").then((r) => (r.ok ? r.json() : {})).then((j) => { if (!dead) setPending(j || {}); }).catch(() => {}); };
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 300);
+    const t = setInterval(load, 60000);
+    return () => { dead = true; clearInterval(t); if (window.requestIdleCallback) window.cancelIdleCallback?.(idle); else clearTimeout(idle); };
   }, [path]);
   const items = nav.filter((n) => (!n.perm || [].concat(n.perm).some((p) => session.perms.includes(p))) && (!n.role || (n.role === "teacher" ? ["teacher", "headmaster", "admin", "superadmin"].includes(session.role) : session.role === n.role)));
   // সবচেয়ে লম্বা মিলই সক্রিয় (যেমন /admin/attendance/report খুললে "হাজিরা রিপোর্ট")
@@ -73,10 +77,8 @@ export default function AdminShell({ session, schoolName, children }) {
       {items.map((n) => {
         const on = activeHref === n.href;
         return (
-          <Link key={n.href} href={n.href} onClick={() => setMenu(null)} aria-current={on ? "page" : undefined}
-            className={`flex min-h-[46px] items-center gap-3 rounded-[10px] px-3 py-2 text-[15px] transition ${on ? "font-semibold text-[var(--primary-text)]" : "font-medium text-slate-600 hover:text-ink"}`}
-            style={{ background: on ? "var(--tint-blue)" : undefined }}>
-            <Icon name={n.icon} className="h-5 w-5 shrink-0" strokeWidth={on ? 1.9 : 1.6} />{label(n)}
+          <Link key={n.href} href={n.href} onClick={() => setMenu(null)} aria-current={on ? "page" : undefined} className="side-link">
+            <Icon name={n.icon} className="h-5 w-5 shrink-0" strokeWidth={on ? 1.9 : 1.5} />{label(n)}
             {pending[n.href] > 0 && <span aria-label={`${pending[n.href]} pending`} className="ml-auto grid min-w-[22px] place-items-center rounded-full bg-red-600 px-1.5 py-0.5 text-xs font-semibold leading-none text-white">{pending[n.href] > 99 ? "99+" : pending[n.href]}</span>}
           </Link>
         );
@@ -100,17 +102,17 @@ export default function AdminShell({ session, schoolName, children }) {
       <header className="appbar lg:hidden print:hidden">
         <div className="appbar-in">
           <button type="button" onClick={() => setMenu("opts")} aria-label={lang === "en" ? "Options" : "অপশন"} aria-haspopup="dialog" className="icon-btn"><Icon name="moreV" className="h-6 w-6" /></button>
-          <span className="flex min-w-0 flex-1 items-center justify-center gap-2.5 font-semibold text-ink"><img src={logo} alt="" className="h-9 w-9 shrink-0 object-contain" /><span className="truncate">{schoolName}</span></span>
+          <span className="flex min-w-0 flex-1 items-center justify-center gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white ring-1 ring-brass/50"><img src={smallLogo(logo)} alt="" width="26" height="30" className="h-[26px] w-[26px] object-contain" /></span><span className="brand-name truncate">{schoolName}</span></span>
           <button type="button" onClick={() => setMenu("nav")} aria-label={t.shell.openMenu} aria-haspopup="dialog" className="icon-btn"><Icon name="menu" className="h-6 w-6" /></button>
         </div>
       </header>
-      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r bg-white lg:flex print:hidden" style={{ borderColor: "var(--line)" }}>
-        <div className="flex items-center gap-3 border-b p-5" style={{ borderColor: "var(--line)" }}>
-          <img src={logo} alt="" className="h-11 w-11 shrink-0 object-contain" />
-          <div className="min-w-0"><p className="truncate font-semibold leading-snug text-ink">{schoolName}</p><p className="truncate text-sm text-slate-500">{session.name}, {role}</p></div>
+      <aside className="theme-dark sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r lg:flex print:hidden" style={{ background: "rgb(8 15 51)", borderColor: "rgb(var(--brass) / .35)" }}>
+        <div className="flex items-center gap-3.5 border-b p-5">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white ring-1 ring-brass/60"><img src={smallLogo(logo)} alt="" width="34" height="38" className="h-[34px] w-[34px] object-contain" /></span>
+          <div className="min-w-0"><p className="truncate font-display text-[1.1rem] leading-snug text-white">{schoolName}</p><p className="truncate text-sm text-slate-500">{session.name}, {role}</p></div>
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-4">{navList}</div>
-        <div className="border-t p-3" style={{ borderColor: "var(--line)" }}>{optList}</div>
+        <div className="side-opts border-t p-3">{optList}</div>
       </aside>
       <TabBar items={tabs} label={t.nav.menu} hideFrom="lg:hidden" />
 
@@ -123,11 +125,11 @@ export default function AdminShell({ session, schoolName, children }) {
       <Overlay open={menu === "opts"} onClose={() => setMenu(null)} variant="drawer" label={lang === "en" ? "Options" : "অপশন"}>
         <SheetHead logo={logo} title={schoolName} onClose={() => setMenu(null)} closeLabel={t.app.close} />
         <div className="flex-1 space-y-6 overflow-y-auto px-4 py-5">
-          <div className="flex items-center gap-3 px-1"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-lg font-semibold text-white" style={{ background: "var(--primary)" }}>{(session.name || "?")[0]}</span>{who}</div>
+          <div className="flex items-center gap-3 px-1"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brass font-display text-xl text-[#0A1236]">{(session.name || "?")[0]}</span>{who}</div>
           {optList}
         </div>
       </Overlay>
-      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8 print:p-0"><div className="mx-auto max-w-7xl print:max-w-none">{children}<PageTablePrint /></div></main>
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-10 print:p-0"><div className="mx-auto max-w-7xl print:max-w-none"><SchoolCtx.Provider value={{ name: schoolName, logo, tagline }}>{children}</SchoolCtx.Provider><PageTablePrint /></div></main>
     </div>
   );
 }

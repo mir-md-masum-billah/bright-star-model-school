@@ -6,7 +6,7 @@ const out = async () => { await fetch("/api/auth/logout", { method: "POST" }); l
 export default function LogoutButton({ className = "btn-ghost", row = false }) {
   const { t } = useLang();
   if (row) return (
-    <button type="button" className="list-row" onClick={out}><span className="icon-chip !bg-red-100 !text-red-600"><Icon name="logout" className="h-5 w-5" strokeWidth={1.7} /></span><span className="min-w-0 flex-1 text-red-700">{t.shell.logout}</span></button>
+    <button type="button" className="list-row" onClick={out}><span className="icon-chip danger"><Icon name="logout" className="h-5 w-5" strokeWidth={1.7} /></span><span className="min-w-0 flex-1 text-red-700">{t.shell.logout}</span></button>
   );
   return (
     <button className={className} onClick={out}>

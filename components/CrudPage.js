@@ -100,7 +100,7 @@ export default function CrudPage({ resource, title, columns, fields, defaults = 
       <PageHead title={x(title)} icon={icon}>
         {toolbar}
         {noPrint ? null : <button className="btn-ghost !py-2 print:hidden" onClick={printAll} disabled={printing}><Icon name="print" className="h-4 w-4" /> {printing ? x("অপেক্ষা করুন...") : x("তালিকা প্রিন্ট")}</button>}
-        <div className="relative"><Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand/60" /><input className="input !w-44 !rounded-full !pl-10 sm:!w-60" placeholder={x("খুঁজুন...")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={x("খুঁজুন")} /></div>
+        <div className="relative"><Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand/60" /><input className="input !w-44 !pl-10 sm:!w-60" placeholder={x("খুঁজুন...")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={x("খুঁজুন")} /></div>
         {canWrite && <button className="btn-leaf" onClick={openNew}><span aria-hidden="true" className="text-lg leading-none">+</span> {x(addLabel)}</button>}
       </PageHead>
       {loadErr && <p className="mb-3 rounded-2xl bg-red-50 p-3 text-red-700">{loadErr} <button className="underline" onClick={load}>{x("আবার চেষ্টা")}</button></p>}
@@ -125,7 +125,7 @@ export default function CrudPage({ resource, title, columns, fields, defaults = 
       <Pager page={page} pages={data.pages} total={data.total} setPage={setPage} />
 
       {form && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-navy/60 backdrop-blur-sm sm:items-center sm:p-4" onClick={() => setForm(null)}>
+        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-navy/60 sm:items-center sm:p-4" onClick={() => setForm(null)}>
           <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white sm:rounded-3xl" role="dialog" aria-modal="true">
             <div className="sticky top-0 z-10 flex items-center gap-3 border-b bg-white px-5 py-4" style={{ borderColor: "var(--line)" }}><span className="icon-chip brand"><Icon name={form._id ? "sliders" : "star"} className="h-5 w-5" /></span><h2 className="text-xl text-ink">{form._id ? x("তথ্য সম্পাদনা") : x(addLabel)}</h2></div>
             <div className="grid gap-4 p-6 pb-2 sm:grid-cols-2">
@@ -164,7 +164,7 @@ export default function CrudPage({ resource, title, columns, fields, defaults = 
         </div>
       )}
       {creds && (
-        <div className="fixed inset-0 z-[70] grid place-items-center bg-navy/60 p-4 backdrop-blur-sm"><div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-glow ring-1 ring-black/5" role="alertdialog">
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-navy/60 p-4"><div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-glow ring-1 ring-black/5" role="alertdialog">
           <h2 className="mb-2 flex items-center gap-2 font-display text-2xl text-brand-dark"><Icon name="check" className="h-6 w-6 text-leaf-deep" /> {x("ভর্তি সম্পন্ন")}</h2><p className="mb-3 text-sm text-slate-600">{x("লগইন তথ্য এখনই লিখে বা কপি করে রাখুন — পাসওয়ার্ড আর দেখানো হবে না।")}</p>
           <p className="rounded-2xl border-2 border-dashed border-leaf bg-leaf-light p-4 text-lg leading-8">{x("আইডি")}: <b>{creds.id}</b><br />{x("পাসওয়ার্ড")}: <b>{creds.pw}</b></p>
           <button className="btn-primary mt-4 w-full" onClick={() => setCreds(null)}>{x("লিখে রেখেছি")}</button></div></div>
